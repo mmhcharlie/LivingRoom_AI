@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/nunito/index.css";
+
+/* Dark mode is driven by [data-theme="dark"] on <html> (set before paint in app/layout.tsx). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — "a quiet digital room"
+   Semantic names only; components never use raw hex values.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* room */
+  --bg: #f7f4ef;          /* warm cream floor */
+  --bg-deep: #f1ece4;     /* sidebars, recessed areas */
+  --surface: #fffdfc;     /* floating cards */
+  --surface-2: #faf6f1;   /* inner layers */
+  --sand: #eee8df;        /* beige */
+  --line: rgb(90 70 50 / 0.09);
+  --line-strong: rgb(90 70 50 / 0.16);
+
+  /* ink */
+  --ink: #393734;
+  --ink-soft: #7d7973;
+  --ink-faint: #a9a39a;
+
+  /* primary action — warm cocoa, never black */
+  --primary: #5a4e46;
+  --primary-hover: #4c423b;
+  --on-primary: #fffaf4;
+
+  /* user bubble */
+  --bubble-user: #f1e7da;
+
+  /* accents: base · soft (tints) · ink (readable text) */
+  --lavender: #cfc8e8; --lavender-soft: #eeebf7; --lavender-ink: #6c62a0;
+  --sage: #c8d8c0;     --sage-soft: #e9f0e5;     --sage-ink: #5a7650;
+  --rose: #e8c5c9;     --rose-soft: #f7e8ea;     --rose-ink: #a05f69;
+  --peach: #f3d0bc;    --peach-soft: #fbece2;    --peach-ink: #a8684a;
+  --sky: #c7d9e8;      --sky-soft: #e8f0f7;      --sky-ink: #52769a;
+  --butter: #efe0b3;   --butter-soft: #f9f2dd;   --butter-ink: #8f7431;
+
+  /* depth */
+  --shadow-soft: 0 1px 2px rgb(92 68 44 / 0.04), 0 6px 20px -8px rgb(92 68 44 / 0.10);
+  --shadow-float: 0 2px 6px rgb(92 68 44 / 0.05), 0 18px 40px -16px rgb(92 68 44 / 0.18);
+  --shadow-lift: 0 4px 10px rgb(92 68 44 / 0.06), 0 26px 50px -18px rgb(92 68 44 / 0.24);
+
+  /* ambient glow used on landing / headers */
+  --glow-a: rgb(243 208 188 / 0.55);
+  --glow-b: rgb(207 200 232 / 0.50);
+  --glow-c: rgb(200 216 192 / 0.40);
+}
+
+/* "A quiet room at night" — warm charcoal, muted brown-gray, dusky navy */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1f1d1b;
+  --bg-deep: #1a1817;
+  --surface: #292623;
+  --surface-2: #2f2b28;
+  --sand: #38322d;
+  --line: rgb(255 235 215 / 0.07);
+  --line-strong: rgb(255 235 215 / 0.13);
+
+  --ink: #eee7dd;
+  --ink-soft: #b4aa9e;
+  --ink-faint: #7f776d;
+
+  --primary: #eadccb;
+  --primary-hover: #f4e8d9;
+  --on-primary: #2a2521;
+
+  --bubble-user: #3a332d;
+
+  --lavender: #a79ecf; --lavender-soft: #312d42; --lavender-ink: #cdc5ee;
+  --sage: #9fb893;     --sage-soft: #2b342a;     --sage-ink: #b9d0ad;
+  --rose: #cf9fa6;     --rose-soft: #3c2d2f;     --rose-ink: #e8bcc2;
+  --peach: #d9a98c;    --peach-soft: #3d3029;    --peach-ink: #efc3a6;
+  --sky: #93afc9;      --sky-soft: #26303b;      --sky-ink: #b5cde2;
+  --butter: #cbb67a;   --butter-soft: #37322a;   --butter-ink: #e4d39d;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 22px -10px rgb(0 0 0 / 0.45);
+  --shadow-float: 0 2px 6px rgb(0 0 0 / 0.25), 0 20px 44px -18px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 4px 12px rgb(0 0 0 / 0.30), 0 28px 54px -18px rgb(0 0 0 / 0.60);
+
+  --glow-a: rgb(217 169 140 / 0.14);
+  --glow-b: rgb(120 110 170 / 0.18);
+  --glow-c: rgb(90 110 130 / 0.16);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-bubble-user: var(--bubble-user);
+
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-lavender-ink: var(--lavender-ink);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-ink: var(--sage-ink);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-rose-ink: var(--rose-ink);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --color-peach-ink: var(--peach-ink);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-sky-ink: var(--sky-ink);
+  --color-butter: var(--butter);
+  --color-butter-soft: var(--butter-soft);
+  --color-butter-ink: var(--butter-ink);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-float: var(--shadow-float);
+  --shadow-lift: var(--shadow-lift);
+
+  --font-sans: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+
+  --radius-card: 1.75rem;
+  --radius-bubble: 1.35rem;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.28, 1);
+
+  --animate-fade-up: fade-up 420ms var(--ease-soft) both;
+  --animate-fade-in: fade-in 360ms var(--ease-soft) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-dot: dot 1.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+  @keyframes dot {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40%           { opacity: 0.9;  transform: translateY(-2px); }
+  }
+}
+
+/* ───────────────────────── base ───────────────────────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    font-optical-sizing: auto;
+    letter-spacing: -0.012em;
+    font-weight: 480;
+  }
+  ::selection {
+    background: var(--lavender);
+    color: #2f2c29;
+  }
+  :focus-visible {
+    outline: 2px solid var(--lavender-ink);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* soft, thin scrollbars */
+@layer utilities {
+  .scroll-soft {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .scroll-soft::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-soft::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+  }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
